@@ -1,0 +1,24 @@
+---
+import { Icon } from "astro-icon/components";
+import { PROJECTS } from "../../data/projects";
+
+interface Props {
+    link: string;
+    class?: string;
+}
+
+const { link, class: className } = Astro.props;
+const project = PROJECTS.find((p) => p.link === link);
+const period = project?.period;
+const note = project && "periodNote" in project ? project.periodNote : undefined;
+---
+
+{
+    period && (
+        <p class:list={["inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-400", className]}>
+            <Icon name="lucide:calendar" class="size-4" />
+            <time>{period}</time>
+            {note && <span class="text-gray-500">· {note}</span>}
+        </p>
+    )
+}

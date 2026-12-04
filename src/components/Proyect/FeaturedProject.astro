@@ -1,0 +1,157 @@
+---
+import { Icon } from "astro-icon/components";
+import Badge from "../UI/Badge.astro";
+
+interface Props {
+    title: string;
+    description: string;
+    image: string;
+    tags: Array<{ name: string; class: string; icon: string }>;
+    link?: string;
+    liveUrl?: string;
+    journey?: string;
+    period?: string;
+    periodNote?: string;
+    highlights?: Array<{ value: string; label: string }>;
+}
+
+const { title, description, image, tags, link, liveUrl, journey, period, periodNote, highlights } = Astro.props;
+const [name, tagline] = title.split(" | ");
+const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950";
+---
+
+<article class="featured relative w-full" data-aos="fade-up">
+    <div class="absolute -inset-px rounded-[2rem] bg-linear-to-br from-[#7836cf]/70 via-[#0debd8]/30 to-blue-500/60 opacity-80 blur-[1px]" aria-hidden="true"></div>
+    <div class="absolute -inset-10 rounded-[3rem] bg-linear-to-tr from-[#7836cf]/25 via-transparent to-[#0debd8]/20 blur-3xl -z-10" aria-hidden="true"></div>
+
+    <div class="relative rounded-[2rem] bg-gray-950/90 backdrop-blur p-6 md:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Text -->
+        <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 text-xs font-semibold uppercase tracking-wider">
+                    <span class="relative flex size-2">
+                        <span class="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                        <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+                    </span>
+                    โปรเจกต์ล่าสุด · Live
+                </span>
+                {
+                    period && (
+                        <span class="inline-flex items-center gap-1.5 text-xs text-gray-400">
+                            <Icon name="lucide:calendar" class="size-3.5" />
+                            <time>{period}</time>
+                        </span>
+                    )
+                }
+            </div>
+
+            <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-2 bg-clip-text text-transparent bg-linear-to-r from-[#a78bfa] to-[#0debd8]">
+                {name}
+            </h3>
+            {tagline && <p class="text-xl text-white font-semibold mb-5">{tagline}</p>}
+
+            <p class="text-gray-300 leading-relaxed font-light mb-6">{description}</p>
+
+            {
+                highlights && (
+                    <dl class="grid grid-cols-2 gap-3 mb-6">
+                        {highlights.map((h) => (
+                            <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+                                <dt class="sr-only">{h.label}</dt>
+                                <dd>
+                                    <span class="block text-2xl font-bold text-white">{h.value}</span>
+                                    <span class="block text-xs text-gray-400">{h.label}</span>
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                )
+            }
+
+            <div class="flex flex-wrap gap-3">
+                {
+                    link && (
+                        <a
+                            href={link}
+                            class:list={["inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-secondary text-white font-semibold transition drop-shadow-[2px_2px_0_#0debd8] active:translate-0.5 active:drop-shadow-none", focusRing]}
+                        >
+                            ดู case study
+                            <Icon name="lucide:arrow-right" class="size-4" />
+                        </a>
+                    )
+                }
+                {
+                    journey && (
+                        <a
+                            href={journey}
+                            class:list={["inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0debd8]/40 bg-[#0debd8]/10 hover:bg-[#0debd8]/20 text-[#0debd8] font-semibold transition", focusRing]}
+                        >
+                            <Icon name="lucide:route" class="size-4" />
+                            เบื้องหลังการพัฒนา
+                        </a>
+                    )
+                }
+                {
+                    liveUrl && (
+                        <a
+                            href={liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class:list={["inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-white/50 hover:bg-white/5 text-white font-semibold transition", focusRing]}
+                        >
+                            <Icon name="lucide:globe" class="size-4" />
+                            Live
+                            <span class="sr-only">(เปิดแท็บใหม่)</span>
+                        </a>
+                    )
+                }
+            </div>
+            {periodNote && <p class="mt-4 text-xs text-gray-500">{periodNote}</p>}
+            <ul class="flex lg:hidden flex-wrap gap-2 mt-6">
+                {
+                    tags.map((tag) => (
+                        <li>
+                            <Badge class:list={["flex items-center gap-x-2 text-xs py-1.5 px-3 border-white/5", tag.class]}>
+                                <Icon name={tag.icon} class="size-4" />
+                                {tag.name}
+                            </Badge>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+
+        <!-- Visual -->
+        <div class="lg:col-span-7 order-1 lg:order-2">
+            <a href={link ?? liveUrl} class:list={["group block rounded-2xl", focusRing]} aria-label={`ดู ${name}`}>
+                <div class="rounded-2xl border border-white/10 bg-gray-900 shadow-2xl overflow-hidden transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_0_40px_rgba(13,235,216,0.25)]">
+                    <div class="flex items-center gap-2 px-4 py-2.5 border-b border-white/10 bg-gray-900/80">
+                        <span class="size-2.5 rounded-full bg-red-400/70"></span>
+                        <span class="size-2.5 rounded-full bg-yellow-400/70"></span>
+                        <span class="size-2.5 rounded-full bg-green-400/70"></span>
+                        {liveUrl && <span class="ml-3 flex-1 truncate rounded-md bg-white/5 px-3 py-1 text-xs text-gray-400">{liveUrl.replace("https://", "")}</span>}
+                    </div>
+                    <img
+                        src={image}
+                        alt={`ภาพหน้าจอ ${name}`}
+                        class="w-full aspect-video object-cover object-top transition duration-700 group-hover:scale-[1.02]"
+                        loading="lazy"
+                    />
+                </div>
+            </a>
+
+            <ul class="hidden lg:flex flex-wrap gap-2 mt-6">
+                {
+                    tags.map((tag) => (
+                        <li>
+                            <Badge class:list={["flex items-center gap-x-2 text-xs py-1.5 px-3 border-white/5", tag.class]}>
+                                <Icon name={tag.icon} class="size-4" />
+                                {tag.name}
+                            </Badge>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </div>
+</article>

@@ -105,9 +105,18 @@ export const PROJECTS = [
     {
         title: "KhuiAnime | พื้นที่คุยอนิเมะรายตอน ปลอดสปอยล์",
         description:
-            "เว็บชุมชนให้คนดูอนิเมะมาคุยแยกตามเรื่องและตอน โดยซ่อนสปอยล์ตามความคืบหน้าที่ดูแล้ว พัฒนาและ deploy ขึ้น production เองทั้งระบบภายใน 7 วัน: Next.js + PostgreSQL, auth แยก User/Admin, หลังบ้าน, OG share card, เก็บรูปบน Cloudflare R2 ผ่าน CDN, รันบน VPS ด้วย Docker Compose + Caddy หลัง Cloudflare และมี CI (lint, typecheck, test, migration drift check) ก่อน deploy พัฒนาร่วมกับ AI (Claude Code) พร้อมกฎ design token และ ticket workflow ที่ตรวจโค้ดก่อน merge ทุกครั้ง",
+            "เว็บชุมชนคุยอนิเมะรายตอน ซ่อนสปอยล์ตามตอนที่ดูถึง ทำเองครบทั้งระบบภายใน 7 วัน ตั้งแต่ product, UX ไปจนขึ้น production บน VPS + Cloudflare พร้อม CI/CD พัฒนาร่วมกับ Claude Code ภายใต้ ticket workflow และ design token โดยมี CI เป็นด่านตรวจก่อน merge",
         link: "/projects/khuianime",
+        period: "ต.ค. – พ.ย. 2026",
+        periodNote: "ลงมือพัฒนาหนัก 7 วัน (12–19 พ.ย.)",
+        journey: "/projects/khuianime/journey",
         liveUrl: "https://khuianime.com",
+        highlights: [
+            { value: "Solo", label: "ทำเองทั้งระบบ" },
+            { value: "7 วัน", label: "ลงมือจนขึ้น production" },
+            { value: "Live", label: "ออนไลน์จริงบน VPS" },
+            { value: "CI/CD", label: "ตรวจอัตโนมัติก่อน deploy" },
+        ],
         image: "/projects/khuianime/image.png",
         tags: [
             TAGS.NEXT,
@@ -125,6 +134,7 @@ export const PROJECTS = [
         description:
             "พัฒนาระบบสร้างแผนมื้ออาหารและแนะนำอาหารส่วนบุคคลสำหรับผู้ใช้ พัฒนาฟังก์ชันให้ผู้ใช้สามารถเพิ่มมื้ออาหารและสร้างแผนการกินที่ปรับแต่งได้ในหลายรูปแบบ สร้างระบบบันทึกมื้ออาหารและฟีเจอร์รายงานผลเพื่อช่วยให้เข้าใจพฤติกรรมการกินของตนเอง",
         link: "/projects/goodmeal",
+        period: "เม.ย. – ต.ค. 2025",
         github: "https://github.com/Suchao001/Goomeal",
         githubAdmin: "https://github.com/Suchao001/goodmeal-admin",
         image: "/projects/Goodmeal/image.png",
@@ -142,6 +152,7 @@ export const PROJECTS = [
         description:
             "ระบบจัดการการจองห้องพักสำหรับรีสอร์ท มีระบบเพิ่มห้องพัก, บันทึกห้องพัก, การ Check-in, Check-out, จัดการการจอง, บันทึกรายรับ-รายจ่าย และระบบดูรายงานสรุปผล",
         link: "/projects/booking",
+        period: "พ.ค. 2025 – ม.ค. 2026",
         image: "/projects/Booking/image.png",
         tags: [
             TAGS.NUXT, 
@@ -155,6 +166,7 @@ export const PROJECTS = [
         description:
             "แอปพลิเคชันจัดการพฤติกรรมและเป้าหมายส่วนบุคคล พัฒนาด้วย ReactJs และ ExpressJs เพื่อช่วยผู้ใช้สร้างพฤติกรรมเชิงบวก มีฟีเจอร์แสดงความคืบหน้า ติดตามประวัติงานที่ทำสำเร็จ ตั้งเป้าหมายที่ปรับแต่งได้ และโปรไฟล์ผู้ใช้ หน้าปฏิทินแสดงกิจกรรมที่ต้องทำ พร้อมระบบค้นหาที่เข้าถึงได้รวดเร็ว รวมถึงมีระบบยืนยันตัวตนและ Admin Dashboard สำหรับจัดการผู้ใช้และตั้งค่าระบบ",
         link: "/projects/habit",
+        period: "ก.ย. – ต.ค. 2024",
         github: "https://github.com/Suchao001/getup",
         githubAdmin: "https://github.com/Suchao001/getup_admin",
         image: "/projects/habit/image.png",

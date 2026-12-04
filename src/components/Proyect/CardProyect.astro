@@ -16,9 +16,12 @@ interface Props {
     github?: string;
     githubAdmin?: string;
     liveUrl?: string;
+    journey?: string;
+    period?: string;
+    periodNote?: string;
 }
 
-const { image, title, description, tags, link, github, githubAdmin, liveUrl } = Astro.props;
+const { image, title, description, tags, link, github, githubAdmin, liveUrl, journey, period, periodNote } = Astro.props;
 ---
 
 <article
@@ -47,6 +50,16 @@ const { image, title, description, tags, link, github, githubAdmin, liveUrl } = 
             {title}
         </h3>
 
+        {
+            period && (
+                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 -mt-2 mb-4 text-sm text-gray-400">
+                    <Icon name="lucide:calendar" class="size-4" />
+                    <time>{period}</time>
+                    {periodNote && <span class="text-gray-500">· {periodNote}</span>}
+                </p>
+            )
+        }
+
         <ul class="flex flex-wrap mb-6 gap-2">
             {
                 tags &&
@@ -70,7 +83,7 @@ const { image, title, description, tags, link, github, githubAdmin, liveUrl } = 
             {description}
         </p>
 
-        <footer class="flex items-center justify-start gap-x-4">
+        <footer class="flex flex-wrap items-center justify-start gap-x-4 gap-y-3">
             {
                 github && (
                     <LinkButton href={github}>
@@ -101,6 +114,17 @@ const { image, title, description, tags, link, github, githubAdmin, liveUrl } = 
                         <Icon name="lucide:external-link" class="size-4" />
                          View Project
                     </LinkButton>
+                )
+            }
+            {
+                journey && (
+                    <a
+                        href={journey}
+                        class="inline-flex items-center gap-2 px-3 py-2 text-base text-[#0debd8] rounded-xl border border-[#0debd8]/40 bg-[#0debd8]/10 hover:bg-[#0debd8]/20 hover:border-[#0debd8]/70 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                    >
+                        <Icon name="lucide:route" class="size-4" />
+                        เบื้องหลังการพัฒนา
+                    </a>
                 )
             }
         </footer>

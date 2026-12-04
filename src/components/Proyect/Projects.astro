@@ -1,11 +1,22 @@
 ---
 import CardProyect from "./CardProyect.astro";
+import FeaturedProject from "./FeaturedProject.astro";
 import Section from "../UI/Section.astro";
 import { PROJECTS } from "../../data/projects";
+
+const [featured, ...others] = PROJECTS;
 ---
 
 <Section id="projects" title="Projects" titleClassName="mb-24">
+    <FeaturedProject {...featured} />
+
+    <div class="w-full mt-32 mb-16 flex items-center gap-4">
+        <span class="h-px flex-1 bg-white/10"></span>
+        <h3 class="text-sm uppercase tracking-[0.2em] text-gray-400">โปรเจกต์ก่อนหน้า</h3>
+        <span class="h-px flex-1 bg-white/10"></span>
+    </div>
+
     <div class="flex flex-col gap-y-32">
-        {PROJECTS.map((project) => <CardProyect {...project} />)}
+        {others.map((project) => <CardProyect {...project} />)}
     </div>
 </Section>

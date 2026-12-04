@@ -1,0 +1,233 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
+
+type Step = {
+    phase: string;
+    icon: string;
+    title: string;
+    thought: string;
+    items: string[];
+    tags?: string[];
+    accent: "blue" | "cyan" | "violet" | "emerald" | "amber";
+};
+
+const steps: Step[] = [
+    {
+        phase: "01 · Why",
+        icon: "lucide:message-circle-heart",
+        title: "จุดเริ่มต้น: อยากมีที่คุยอนิเมะ",
+        thought: "ดูจบตอนแล้วอยากคุยต่อทันที แต่ไม่มีที่คุยโดยไม่โดนสปอยล์",
+        items: [
+            "แนวคิดหลัก: \"โต๊ะคุยรายตอน\" ซ่อนสปอยล์ตามตอนที่แต่ละคนดูถึง",
+            "ตั้งใจให้เป็น community ของคนไทย บรรยากาศเป็นกันเอง",
+        ],
+        accent: "blue",
+    },
+    {
+        phase: "02 · Stack",
+        icon: "lucide:layers",
+        title: "เลือก Next.js เพื่อเริ่มให้ไว",
+        thought: "ทำคนเดียว ต้องเริ่มให้ไว จึงเลือกเครื่องมือที่ทำได้ทั้ง frontend และ backend ในที่เดียว",
+        items: [
+            "Next.js + TypeScript ทั้งหน้าเว็บและ API ในโปรเจกต์เดียว",
+            "แยกชั้น service / repository ไว้ก่อน ให้ AI เพิ่ม feature ได้โดยโค้ดไม่ปนกัน",
+        ],
+        tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
+        accent: "cyan",
+    },
+    {
+        phase: "03 · Docs first",
+        icon: "lucide:notebook-pen",
+        title: "เขียนเอกสารก่อนโค้ด ด้วย Obsidian",
+        thought: "AI ทำงานได้ดีเท่ากับบริบทที่ได้รับ จึงวางเอกสารเป็นหมวดก่อนเริ่มเขียนโค้ด",
+        items: [
+            "Product & Brand: โปรดักต์คืออะไร ผู้ใช้คือใคร น้ำเสียงแบบไหน",
+            "Foundation + Design system: ข้อตกลงของโค้ด สี ตัวอักษร design token",
+            "Dev log และ ticket ให้ AI หยิบงานทีละชิ้น และย้อนดูการตัดสินใจได้",
+        ],
+        tags: ["Obsidian", "Design system", "Tickets"],
+        accent: "violet",
+    },
+    {
+        phase: "04 · Product & UX",
+        icon: "lucide:sparkles",
+        title: "ตัดสินใจเรื่อง product และ UX เอง",
+        thought: "AI เขียนโค้ดได้ แต่การตัดสินใจเรื่อง product ยังต้องใช้คน จึงลงแรงตรงนี้มากที่สุด",
+        items: [
+            "หา reference จากเว็บ community อื่น เลือกเฉพาะสิ่งที่เข้ากับโจทย์รายตอน",
+            "วาง component และ prototype ใน Storybook ให้ทั้งเว็บเป็นชุดเดียวกัน",
+            "ให้ AI ทำ UI ตามกรอบ design token ที่วางไว้",
+        ],
+        tags: ["UX", "Storybook", "Design token"],
+        accent: "amber",
+    },
+    {
+        phase: "05 · Sign-in",
+        icon: "lucide:key-round",
+        title: "Google Sign-in ให้เข้าร่วมได้ทันที",
+        thought: "community จะโตได้ คนต้องเริ่มคุยได้ทันที ถ้าต้องสมัครก่อน หลายคนจะปิดเว็บไปเลย",
+        items: [
+            "ล็อกอินด้วย Google คลิกเดียว ไม่ต้องกรอกฟอร์มหรือจำรหัสผ่านใหม่",
+            "ทางที่สั้นที่สุดจาก \"อยากคอมเมนต์\" ไปถึง \"ได้คอมเมนต์\"",
+        ],
+        tags: ["Google OAuth", "Better Auth"],
+        accent: "emerald",
+    },
+    {
+        phase: "06 · Data",
+        icon: "lucide:database",
+        title: "ดึงข้อมูลอนิเมะจาก AniList มาเก็บเอง",
+        thought: "เก็บข้อมูลไว้ใน DB ของตัวเอง เร็วกว่าเรียก API สดทุกครั้ง และต่อยอดได้",
+        items: [
+            "sync ข้อมูลจาก AniList API เข้า PostgreSQL",
+            "คุม schema เอง ต่อยอดเป็นตอน ตารางฉาย และห้องคุยได้",
+        ],
+        tags: ["AniList API", "PostgreSQL"],
+        accent: "violet",
+    },
+    {
+        phase: "07 · Build with AI",
+        icon: "lucide:bot",
+        title: "Claude Code เขียนโค้ด ผมคุมทิศทาง",
+        thought: "แบ่งหน้าที่ชัด: Claude Code ดูแลโค้ด ผมโฟกัส product, UX และ design",
+        items: [
+            "งานไหลแบบ ticket → PR → merge ภายใต้กฎของโปรเจกต์ที่เขียนไว้ให้ AI",
+            "Claude Code รีวิว PR และมี CI (lint, typecheck, test, build) เป็นด่านก่อน merge",
+        ],
+        tags: ["Claude Code", "GitHub Actions", "Tests"],
+        accent: "blue",
+    },
+    {
+        phase: "08 · Ship",
+        icon: "lucide:rocket",
+        title: "เช่า VPS จดโดเมน แล้วขึ้น production",
+        thought: "อยากเห็นของจริงออนไลน์ deploy ครั้งแรกเสร็จใน 2–3 ชั่วโมง โดยมี Claude ช่วยผ่าน SSH",
+        items: [
+            "เช่า Linux VPS จดโดเมน khuianime.com ผ่าน Cloudflare เก็บรูปบน R2",
+            "ให้ Claude รันคำสั่งบนเครื่องเองได้ เพราะเป็นโปรเจกต์ส่วนตัว",
+            "ต่อ CD อัตโนมัติ deploy ทุกครั้งพร้อม health check",
+        ],
+        tags: ["VPS", "Docker", "Cloudflare R2", "CI/CD"],
+        accent: "cyan",
+    },
+    {
+        phase: "09 · Next",
+        icon: "lucide:compass",
+        title: "สิ่งที่ได้เรียนรู้ และขั้นถัดไป",
+        thought: "AI ทำให้ deploy ครั้งแรกเร็วกว่าที่คิดมาก แต่ระบบของธุรกิจจริงต้องเข้าใจ DevOps ลึกกว่านี้",
+        items: [
+            "ต่อไป: เรียน DevOps ให้ลึกขึ้นสำหรับระบบที่ใหญ่กว่านี้",
+            "ต่อไป: content marketing และหาผู้ใช้จริง",
+        ],
+        accent: "violet",
+    },
+];
+
+const summary = [
+    { label: "บทบาท", value: "ทำคนเดียวทั้งระบบ" },
+    { label: "ระยะเวลา", value: "ต.ค. – พ.ย. 2026 · ลงมือหนัก 7 วัน" },
+    { label: "ผลลัพธ์", value: "ออนไลน์ที่ khuianime.com พร้อม CI/CD" },
+    { label: "การใช้ AI", value: "Claude Code เขียนโค้ด ผมคุม product และ UX" },
+];
+
+const accentClass: Record<Step["accent"], { dot: string; text: string; ring: string }> = {
+    blue: { dot: "bg-blue-500/20 text-blue-300 border-blue-500/40", text: "text-blue-300", ring: "hover:border-blue-500/40" },
+    cyan: { dot: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40", text: "text-cyan-300", ring: "hover:border-cyan-500/40" },
+    violet: { dot: "bg-violet-500/20 text-violet-300 border-violet-500/40", text: "text-violet-300", ring: "hover:border-violet-500/40" },
+    emerald: { dot: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40", text: "text-emerald-300", ring: "hover:border-emerald-500/40" },
+    amber: { dot: "bg-amber-500/20 text-amber-300 border-amber-500/40", text: "text-amber-300", ring: "hover:border-amber-500/40" },
+};
+---
+
+<Layout
+    title="KhuiAnime Dev Journey — ไทม์ไลน์การพัฒนา | Suchao Mopoku"
+    description="ไทม์ไลน์การพัฒนา KhuiAnime ตั้งแต่ไอเดีย เขียนเอกสารให้ AI ออกแบบ UX จนขึ้น production บน VPS และ Cloudflare ภายใน 7 วัน"
+>
+    <main class="relative z-10 w-full pt-32 pb-24 px-6 max-w-5xl mx-auto min-h-screen">
+        <a href="/projects/khuianime" class="text-gray-300 hover:text-white flex items-center gap-2 mb-10 w-fit px-4 py-2 rounded-full border border-white/5 bg-white/5 backdrop-blur-sm transition-all hover:bg-white/10 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+            <Icon name="lucide:arrow-left" class="size-4" />
+            Back to KhuiAnime
+        </a>
+
+        <header class="mb-16">
+            <p class="text-sm uppercase tracking-[0.2em] text-cyan-300/80 mb-4">Dev Journey</p>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold bg-clip-text text-transparent bg-linear-to-r from-blue-400 to-cyan-300 mb-6 tracking-tight">
+                เส้นทางการพัฒนา<br/>KhuiAnime
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl font-light">
+                ไทม์ไลน์ตั้งแต่ไอเดียจนขึ้น <a href="https://khuianime.com" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 hover:decoration-cyan-300">khuianime.com</a>
+                ว่าคิดอะไร ตัดสินใจอะไร และแบ่งงานกับ AI อย่างไร
+            </p>
+
+            <dl class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl">
+                {
+                    summary.map((m) => (
+                        <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+                            <dt class="text-xs uppercase tracking-wider text-gray-400 mb-1">{m.label}</dt>
+                            <dd class="text-white font-semibold leading-snug">{m.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <nav aria-label="ช่วงของไทม์ไลน์" class="mt-8 flex flex-wrap gap-2">
+                {
+                    steps.map((s, i) => (
+                        <a href={`#step-${i + 1}`} class="text-sm px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                            {s.phase}
+                        </a>
+                    ))
+                }
+            </nav>
+        </header>
+
+        <ol class="relative">
+            <span aria-hidden="true" class="absolute left-4 md:left-6 top-2 bottom-2 w-px bg-linear-to-b from-blue-500/60 via-cyan-400/30 to-violet-500/60" />
+            {
+                steps.map((s, i) => {
+                    const a = accentClass[s.accent];
+                    return (
+                        <li id={`step-${i + 1}`} class="relative pl-12 md:pl-20 pb-10 md:pb-12 last:pb-0 scroll-mt-28">
+                            <div class:list={["absolute left-0 top-0 flex items-center justify-center size-8 md:size-12 rounded-full border backdrop-blur-sm", a.dot]}>
+                                <Icon name={s.icon} class="size-4 md:size-6" />
+                            </div>
+
+                            <article class:list={["rounded-2xl border border-white/10 bg-gray-900/50 backdrop-blur-sm p-5 md:p-8 transition", a.ring]}>
+                                <p class:list={["text-xs md:text-sm font-semibold uppercase tracking-widest mb-2", a.text]}>{s.phase}</p>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">{s.title}</h2>
+
+                                <blockquote class="border-l-2 border-white/20 pl-4 mb-6 text-gray-200 italic leading-relaxed">
+                                    {s.thought}
+                                </blockquote>
+
+                                <ul class="space-y-2 text-gray-300 font-light leading-relaxed list-disc pl-5">
+                                    {s.items.map((it) => <li>{it}</li>)}
+                                </ul>
+
+                                {s.tags && (
+                                    <ul class="mt-6 flex flex-wrap gap-2">
+                                        {s.tags.map((t) => (
+                                            <li class="text-xs px-2.5 py-1 rounded-md border border-white/10 bg-white/5 text-gray-300">{t}</li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </article>
+                        </li>
+                    );
+                })
+            }
+        </ol>
+
+        <div class="mt-20 flex flex-wrap gap-4">
+            <a href="/projects/khuianime" class="inline-flex items-center gap-2 px-4 py-2 text-white bg-gray-800 border border-gray-600 rounded-xl hover:bg-gray-700 hover:border-blue-400/50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                <Icon name="lucide:file-text" class="size-4" />
+                ดูรายละเอียดเทคนิค
+            </a>
+            <a href="https://khuianime.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-white bg-gray-800 border border-gray-600 rounded-xl hover:bg-gray-700 hover:border-blue-400/50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                <Icon name="lucide:globe" class="size-4" />
+                khuianime.com
+            </a>
+        </div>
+    </main>
+</Layout>

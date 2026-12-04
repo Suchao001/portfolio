@@ -1,4 +1,5 @@
 ---
+import ProjectPeriod from "../../components/Proyect/ProjectPeriod.astro";
 import Layout from "../../layouts/Layout.astro";
 import Badge from "../../components/UI/Badge.astro";
 import { Icon } from "astro-icon/components";
@@ -22,6 +23,7 @@ const projectTags = [
         </a>
 
         <div class="mb-16">
+            <ProjectPeriod link="/projects/habit" class="mb-4" />
             <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold bg-clip-text text-transparent bg-linear-to-r from-orange-400 to-yellow-400 mb-6 tracking-tight">
                 Habit Task & Planner
             </h1>
