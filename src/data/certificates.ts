@@ -15,4 +15,12 @@ export const CERTIFICATES = [
         pdf: "/certificates/google-crash-course-python.pdf",
         verifyUrl: "https://coursera.org/verify/DTEPR7MZOT27",
     },
+    {
+        title: "Using Python to Interact with the Operating System",
+        issuer: "Google · Coursera",
+        date: "8 Dec 2026",
+        image: "/certificates/google-using-python-interact-os.jpg",
+        pdf: "/certificates/google-using-python-interact-os.pdf",
+        verifyUrl: "https://coursera.org/verify/G61Q2JE7VUVU",
+    },
 ];
