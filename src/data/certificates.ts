@@ -23,4 +23,12 @@ export const CERTIFICATES = [
         pdf: "/certificates/google-using-python-interact-os.pdf",
         verifyUrl: "https://coursera.org/verify/G61Q2JE7VUVU",
     },
+    {
+        title: "Developing Back-End Apps with Node.js and Express",
+        issuer: "IBM · Coursera",
+        date: "14 Dec 2026",
+        image: "/certificates/ibm-developing-backend-apps-nodejs-express.jpg",
+        pdf: "/certificates/ibm-developing-backend-apps-nodejs-express.pdf",
+        verifyUrl: "https://coursera.org/verify/ESXYIZTXY04G",
+    },
 ];
