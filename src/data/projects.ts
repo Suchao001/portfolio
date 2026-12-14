@@ -99,6 +99,31 @@ export const TAGS = {
         class: "bg-[#1572B6]/20 text-[#1572B6]",
         icon: "lucide:paint-bucket",
     },
+    PYTHON: {
+        name: "Python",
+        class: "bg-[#3776AB]/20 text-[#60a5fa]",
+        icon: "lucide:terminal",
+    },
+    FASTAPI: {
+        name: "FastAPI",
+        class: "bg-[#009688]/20 text-[#2dd4bf]",
+        icon: "lucide:zap",
+    },
+    SQLITE: {
+        name: "SQLite",
+        class: "bg-[#003B57]/40 text-[#38bdf8]",
+        icon: "lucide:database",
+    },
+    RAG: {
+        name: "Hybrid RAG",
+        class: "bg-[#8b5cf6]/20 text-[#c4b5fd]",
+        icon: "lucide:brain",
+    },
+    N8N: {
+        name: "n8n",
+        class: "bg-[#EA4B71]/20 text-[#fb7185]",
+        icon: "lucide:workflow",
+    },
 };
 
 export const PROJECTS = [
@@ -127,6 +152,27 @@ export const PROJECTS = [
             TAGS.CLOUDFLARE,
             TAGS.DOCKER,
             TAGS.GITHUB_ACTIONS,
+        ],
+    },
+    {
+        title: "Smart Warehouse & Order Ops Copilot | AI ERP & Hybrid RAG",
+        description:
+            "ระบบจัดการคลังสินค้าและคำสั่งซื้อจำลองแบบ End-to-End รวม Full-Stack (Next.js + FastAPI + SQLite Atomic Stock), Hybrid RAG (BM25 + Vector RRF + Reranker พร้อม Benchmark 10/10), AI Agent Tool Router (4 Read-only Tools), Webhook Automation ผ่าน n8n → Telegram Alert, 2-Way Telegram ChatOps Bot และ OpenTelemetry Tracing พัฒนาเป็นระบบตาม TDD และ Ticket Workflow ครบ 7 PRs",
+        link: "/projects/smart-warehouse-ops",
+        period: "ธ.ค. 2026",
+        periodNote: "พัฒนาแบบ TDD + 7 Tickets (34 Pytest)",
+        github: "https://github.com/Suchao001/smart-warehouse-ops",
+        image: "/projects/smart-warehouse-ops/image.png",
+        tags: [
+            TAGS.NEXT,
+            TAGS.TYPESCRIPT,
+            TAGS.TAILWIND,
+            TAGS.PYTHON,
+            TAGS.FASTAPI,
+            TAGS.SQLITE,
+            TAGS.RAG,
+            TAGS.N8N,
+            TAGS.DOCKER,
         ],
     },
     {

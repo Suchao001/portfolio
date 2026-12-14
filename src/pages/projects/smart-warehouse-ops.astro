@@ -1,0 +1,245 @@
+---
+import ProjectPeriod from "../../components/Proyect/ProjectPeriod.astro";
+import Layout from "../../layouts/Layout.astro";
+import Badge from "../../components/UI/Badge.astro";
+import { Icon } from "astro-icon/components";
+import { TAGS } from "../../data/projects";
+
+const projectTags = [
+    TAGS.NEXT,
+    TAGS.TYPESCRIPT,
+    TAGS.TAILWIND,
+    TAGS.PYTHON,
+    TAGS.FASTAPI,
+    TAGS.SQLITE,
+    TAGS.RAG,
+    TAGS.N8N,
+    TAGS.DOCKER,
+];
+
+const stackGroups = [
+    {
+        title: "Frontend & UI",
+        items: [
+            "Next.js 16 (App Router) + React + TypeScript",
+            "Tailwind CSS + Lucide Icons (Neutral ERP Workbench)",
+            "In-App SOP Citation Drawer + Deep Link (?sop=...)",
+        ],
+    },
+    {
+        title: "Backend & Database",
+        items: [
+            "Python 3.14 + FastAPI + Pydantic Validation",
+            "SQLite 3 ตาราง (suppliers, products, orders) พร้อม CHECK & FK",
+            "Atomic SQL Stock Deduction ป้องกัน Overselling (409 Conflict)",
+        ],
+    },
+    {
+        title: "AI, Hybrid RAG & Eval",
+        items: [
+            "Markdown-aware Chunker + Hybrid Search (BM25 + Vector RRF)",
+            "Stage-2 LexicalOverlapReranker (v1 → v2 → v3)",
+            "OpenRouter Tool Calling (4 Read-only Tools) + LLM-as-a-Judge Eval (10/10)",
+        ],
+    },
+    {
+        title: "Automation, ChatOps & Observability",
+        items: [
+            "Non-blocking BackgroundTasks Webhook → n8n (Docker) → Telegram Alert",
+            "2-Way Telegram Ops Copilot Bot (Long Polling → POST /ask)",
+            "OpenTelemetry OTLP Spans (Arize Phoenix) + 34 Pytest Suite",
+        ],
+    },
+];
+
+const devTimeline = [
+    {
+        step: "00",
+        title: "System Design, TDD & LLM Wiki",
+        detail: "วิเคราะห์ปัญหาคลังสินค้าจริง ออกแบบ tdd.md, ERD 3 ตาราง, Mock SOP 3 ไฟล์ และ Golden Eval Set 10 ข้อ ก่อนลงมือเขียนโค้ด",
+    },
+    {
+        step: "01",
+        title: "Ticket #01 — Core ERP & Atomic Orders",
+        detail: "สร้าง SQLite + FastAPI (GET /products, GET/POST /orders) ใช้ Atomic UPDATE WHERE stock_qty >= qty ป้องกันสต็อกติดลบ",
+    },
+    {
+        step: "02",
+        title: "Ticket #02 — Hybrid RAG & Eval Benchmark",
+        detail: "ทำ Loader, BM25 + Vector RRF (v2), Reranker (v3), OpenRouter Pipeline และสคริปต์ run_eval.py เทียบ v1–v3 (Hit@3 100%, Pass 10/10)",
+    },
+    {
+        step: "03",
+        title: "Ticket #03 — AI Agent Tool Router & n8n Webhook",
+        detail: "สร้าง OpsAgentRouter (Tool Calling แยก SQLite vs RAG) พร้อม BackgroundTasks ยิง low_stock_alert เข้า n8n Draft PO (SOP-03)",
+    },
+    {
+        step: "04",
+        title: "Ticket #04 — Next.js + TypeScript Ops Workbench",
+        detail: "สร้างหน้าเว็บ 2 คอลัมน์ (InventoryTable + OrderForm + CopilotPanel) พร้อมเปิด CORSMiddleware และ Typed API Client",
+    },
+    {
+        step: "05",
+        title: "Ticket #05 — OTLP Tracing, SOP Viewer & Telegram Alert",
+        detail: "ติด OpenTelemetry Spans สำหรับ Arize Phoenix, เพิ่ม GET /sops + ป้าย Citation คลิกเปิดอ่านในเว็บ, ต่อ Telegram Alert และเพิ่ม Tool list_inventory",
+    },
+    {
+        step: "06",
+        title: "Ticket #06 — 2-Way Telegram Copilot & Dev Scripts",
+        detail: "สร้างบอต Telegram Long Polling คุยกับ /ask จากมือถือ พร้อมแยกสถานะ Out of Stock (CRITICAL) และสคริปต์ dev-up/status/down",
+    },
+    {
+        step: "07",
+        title: "Ticket #07 — Warehouse Product CRUD & Quick Restock",
+        detail: "เพิ่ม Create / Edit / Quick Restock (+10) / Delete SKU (กันลบถ้ามีออเดอร์ 409) ครบทั้ง Backend, Frontend และ 34 Pytest",
+    },
+];
+
+const skillsUsed = [
+    "System Design & Requirement Breakdown (TDD / Ticket Workflow)",
+    "Full-Stack Development (Next.js, TypeScript, FastAPI, REST API, CORS)",
+    "Relational Database Design & Atomic Transactions (SQLite, PK/FK, CHECK)",
+    "Production RAG Architecture (Chunking, BM25, Vector, RRF, Reranking, Citation Guard)",
+    "AI Evaluation & Observability (LLM-as-a-Judge, Golden Dataset, OTLP / Arize Phoenix)",
+    "AI Agent Tool Calling & Security (Read-only Tool Allowlist, Prompt Grounding)",
+    "Event-Driven Workflow Automation (Non-blocking Webhook, n8n, Telegram Bot API)",
+    "Automated Testing & Git Discipline (34 Pytest, Feature Branches, PR Reviews)",
+];
+---
+
+<Layout>
+    <main class="relative z-10 w-full pt-32 pb-24 px-6 max-w-6xl mx-auto min-h-screen">
+        <a
+            href="/#projects"
+            class="text-gray-300 hover:text-white flex items-center gap-2 mb-10 w-fit px-4 py-2 rounded-full border border-white/5 bg-white/5 backdrop-blur-sm transition-all hover:bg-white/10 hover:border-white/20"
+        >
+            <Icon name="lucide:arrow-left" class="size-4" />
+            Back to Projects
+        </a>
+
+        <div class="mb-14">
+            <ProjectPeriod link="/projects/smart-warehouse-ops" class="mb-4" />
+            <h1 class="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-linear-to-r from-cyan-400 to-purple-400 mb-6 tracking-tight">
+                Smart Warehouse &amp; Order Ops Copilot
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-4xl mb-8 font-light">
+                ระบบจัดการคลังสินค้าและคำสั่งซื้อจำลองแบบ End-to-End ที่รวม Core ERP (Atomic SQL + Product CRUD),
+                Hybrid RAG พร้อม Evaluation Benchmark, AI Agent Tool Router, Event-Driven Automation (n8n → Telegram)
+                และ 2-Way Telegram ChatOps Bot เข้าไว้ด้วยกัน
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 mb-8">
+                <a
+                    href="https://github.com/Suchao001/smart-warehouse-ops"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-black text-sm font-semibold hover:bg-gray-200 transition-colors"
+                >
+                    <Icon name="lucide:github" class="size-4" />
+                    View GitHub Repository
+                </a>
+            </div>
+
+            <ul class="flex flex-wrap gap-2.5">
+                {
+                    projectTags.map((tag) => (
+                        <li>
+                            <Badge
+                                class:list={[
+                                    "flex items-center gap-x-2 text-xs py-1.5 px-3 border-white/10",
+                                    tag.class,
+                                ]}
+                            >
+                                <Icon name={tag.icon} class="size-3.5" />
+                                {tag.name}
+                            </Badge>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+
+        <div class="space-y-16">
+            <!-- Live Screenshot -->
+            <section>
+                <div class="overflow-hidden rounded-2xl border border-white/10 bg-gray-900/50 shadow-2xl">
+                    <img
+                        src="/projects/smart-warehouse-ops/image.png"
+                        alt="Smart Warehouse & Order Ops Copilot Workbench"
+                        class="w-full object-cover"
+                        loading="lazy"
+                    />
+                </div>
+            </section>
+
+            <!-- Tech Stack -->
+            <section>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-3">
+                    Tech Stack ที่ใช้
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {
+                        stackGroups.map((group) => (
+                            <div class="rounded-xl border border-white/10 bg-white/5 p-6">
+                                <h3 class="text-base font-semibold text-cyan-300 mb-3">
+                                    {group.title}
+                                </h3>
+                                <ul class="space-y-2 text-sm text-gray-300">
+                                    {group.items.map((item) => (
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-cyan-400 mt-1">•</span>
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <!-- Development Progression -->
+            <section>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-3">
+                    ลำดับการพัฒนา (Development Progression — 7 Tickets)
+                </h2>
+                <div class="space-y-4">
+                    {
+                        devTimeline.map((item) => (
+                            <div class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
+                                <div class="shrink-0 flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold border border-cyan-500/30">
+                                    {item.step}
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-semibold text-white">
+                                        {item.title}
+                                    </h3>
+                                    <p class="mt-1 text-sm text-gray-300 leading-relaxed">
+                                        {item.detail}
+                                    </p>
+                                </div>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <!-- Skills Demonstrated -->
+            <section>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-3">
+                    ทักษะที่ใช้ในโปรเจกต์นี้ (Key Skills)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {
+                        skillsUsed.map((skill) => (
+                            <div class="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-gray-200">
+                                <Icon name="lucide:check-circle-2" class="size-4 text-emerald-400 shrink-0" />
+                                <span>{skill}</span>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+        </div>
+    </main>
+</Layout>
