@@ -1,6 +1,5 @@
 ---
 import { Icon } from "astro-icon/components";
-import Badge from "../UI/Badge.astro";
 
 interface Props {
     title: string;
@@ -8,14 +7,17 @@ interface Props {
     image: string;
     tags: Array<{ name: string; class: string; icon: string }>;
     link?: string;
+    github?: string;
     liveUrl?: string;
     journey?: string;
     period?: string;
     periodNote?: string;
     highlights?: Array<{ value: string; label: string }>;
+    featuredBadge?: string;
+    reverse?: boolean;
 }
 
-const { title, description, image, tags, link, liveUrl, journey, period, periodNote, highlights } = Astro.props;
+const { title, description, image, tags, link, github, liveUrl, journey, period, periodNote, highlights, featuredBadge, reverse = false } = Astro.props;
 const [name, tagline] = title.split(" | ");
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950";
 ---
@@ -26,14 +28,14 @@ const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible
 
     <div class="relative rounded-[2rem] bg-gray-950/90 backdrop-blur p-6 md:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Text -->
-        <div class="lg:col-span-5 order-2 lg:order-1">
+        <div class:list={["lg:col-span-5 order-2", reverse ? "lg:order-2" : "lg:order-1"]}>
             <div class="flex flex-wrap items-center gap-2 mb-5">
                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 text-xs font-semibold uppercase tracking-wider">
                     <span class="relative flex size-2">
                         <span class="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
                         <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
                     </span>
-                    โปรเจกต์ล่าสุด · Live
+                    {featuredBadge ?? (liveUrl ? "Featured · Live" : "Featured")}
                 </span>
                 {
                     period && (
@@ -92,6 +94,20 @@ const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible
                     )
                 }
                 {
+                    github && (
+                        <a
+                            href={github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class:list={["inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-white/50 hover:bg-white/5 text-white font-semibold transition", focusRing]}
+                        >
+                            <Icon name="lucide:github" class="size-4" />
+                            Source Code
+                            <span class="sr-only">(เปิดแท็บใหม่)</span>
+                        </a>
+                    )
+                }
+                {
                     liveUrl && (
                         <a
                             href={liveUrl}
@@ -107,29 +123,24 @@ const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible
                 }
             </div>
             {periodNote && <p class="mt-4 text-xs text-gray-500">{periodNote}</p>}
-            <ul class="flex lg:hidden flex-wrap gap-2 mt-6">
-                {
-                    tags.map((tag) => (
-                        <li>
-                            <Badge class:list={["flex items-center gap-x-2 text-xs py-1.5 px-3 border-white/5", tag.class]}>
-                                <Icon name={tag.icon} class="size-4" />
-                                {tag.name}
-                            </Badge>
-                        </li>
-                    ))
-                }
-            </ul>
+            <p class="lg:hidden mt-5 text-xs text-gray-400 leading-relaxed">
+                {tags.map((tag) => tag.name).join(" · ")}
+            </p>
         </div>
 
         <!-- Visual -->
-        <div class="lg:col-span-7 order-1 lg:order-2">
+        <div class:list={["lg:col-span-7 order-1", reverse ? "lg:order-1" : "lg:order-2"]}>
             <a href={link ?? liveUrl} class:list={["group block rounded-2xl", focusRing]} aria-label={`ดู ${name}`}>
                 <div class="rounded-2xl border border-white/10 bg-gray-900 shadow-2xl overflow-hidden transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_0_40px_rgba(13,235,216,0.25)]">
                     <div class="flex items-center gap-2 px-4 py-2.5 border-b border-white/10 bg-gray-900/80">
                         <span class="size-2.5 rounded-full bg-red-400/70"></span>
                         <span class="size-2.5 rounded-full bg-yellow-400/70"></span>
                         <span class="size-2.5 rounded-full bg-green-400/70"></span>
-                        {liveUrl && <span class="ml-3 flex-1 truncate rounded-md bg-white/5 px-3 py-1 text-xs text-gray-400">{liveUrl.replace("https://", "")}</span>}
+                        {(liveUrl || github) && (
+                            <span class="ml-3 flex-1 truncate rounded-md bg-white/5 px-3 py-1 text-xs text-gray-400">
+                                {(liveUrl ?? github)!.replace("https://", "")}
+                            </span>
+                        )}
                     </div>
                     <img
                         src={image}
@@ -140,18 +151,9 @@ const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible
                 </div>
             </a>
 
-            <ul class="hidden lg:flex flex-wrap gap-2 mt-6">
-                {
-                    tags.map((tag) => (
-                        <li>
-                            <Badge class:list={["flex items-center gap-x-2 text-xs py-1.5 px-3 border-white/5", tag.class]}>
-                                <Icon name={tag.icon} class="size-4" />
-                                {tag.name}
-                            </Badge>
-                        </li>
-                    ))
-                }
-            </ul>
+            <p class="hidden lg:block mt-5 text-sm text-gray-400 leading-relaxed">
+                {tags.map((tag) => tag.name).join(" · ")}
+            </p>
         </div>
     </div>
 </article>
